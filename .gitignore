@@ -35,3 +35,6 @@ desktop.ini
 .claude/settings.local.json
 
 # Cargo.lock is meant to be in git: it pins the exact library versions this app was built with.
+
+# Finished Plan2Code specs, kept on this machine only
+/specs--completed/

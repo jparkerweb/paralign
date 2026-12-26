@@ -19,3 +19,8 @@ All notable changes to Paralign are listed here, newest first.
 - **Kept and recent sessions**: come back to a comparison you saved or opened lately.
 - **Drag and drop**: drop files or folders onto the window to compare them.
 - **File Explorer menu**: optional entries in File Explorer's right-click menu, switched on only by you.
+- **Windows installer**: installs for you alone with no administrator password, and uninstalls cleanly, right-click entries included.
+- **Mac and Linux downloads**: ready-built copies for Apple silicon, Intel Macs and Linux, not yet tried by hand.
+- **Update check**: Paralign looks for a newer release when it starts and once a day, and says so in the menu bar. Switch it off on the home screen or the About page.
+- **Update now**: an installed Windows copy downloads the new version, checks it, and installs and reopens after asking about unsaved tabs.
+- **About page**: the version, links to the website and source, and the update switch, under Help.

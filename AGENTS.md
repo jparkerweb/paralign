@@ -46,8 +46,9 @@ right-click menu.
 
 ## Environment
 
-Windows only so far. Rust 1.95 or newer with the Visual Studio C++ build tools. Sessions are kept in
-`%APPDATA%\Paralign`. Two or three paths on the command line open a comparison or a merge.
+Tried on Windows only; each release also builds and tests Mac and Linux in CI. Rust 1.95 or newer with the Visual
+Studio C++ build tools. Sessions are kept in `%APPDATA%\Paralign`. Two or three paths on the command line open a
+comparison or a merge.
 
 Details: [Environment](./.agents-docs/AGENTS-environment.md)
 
