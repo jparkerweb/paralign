@@ -1,0 +1,37 @@
+# Built app and everything cargo makes along the way (gigabytes)
+/target/
+
+# Installers that scripts/windows-installer.sh builds
+/dist/
+
+# Pictures taken while testing. The ones the README shows live in docs/screenshots.
+/shots/
+
+# Research notes on how another program behaves. Kept on disk for whoever works here, not published.
+/MECHANICS.md
+/mechanics.json
+
+# Saved comparison reports and half-written files
+/comparison.html
+*.part
+*.rs.bk
+*.pdb
+
+# Python leftovers from the sample script
+__pycache__/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private settings and keys
+.env
+.env.*
+.claude/settings.local.json
+
+# Cargo.lock is meant to be in git: it pins the exact library versions this app was built with.

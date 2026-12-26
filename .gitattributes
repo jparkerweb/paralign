@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.bmp binary
+*.bin binary
+
+# The samples are test data, so their bytes and line endings must not be changed.
+samples/** -text
+samples/make_samples.py text eol=lf

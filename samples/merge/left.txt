@@ -1,0 +1,8 @@
+title
+alpha from left
+beta
+gamma
+delta left
+epsilon
+zeta
+end

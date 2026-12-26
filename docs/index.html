@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paralign: compare and merge files and folders side by side</title>
+  <meta name="description" content="A free desktop app that compares files and folders side by side, copies changes across, and merges edited copies.">
+  <meta property="og:title" content="Paralign: compare and merge files and folders side by side">
+  <meta property="og:description" content="Folders, text, three-way merge, tables, bytes and pictures, side by side. Free and open source.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='4' width='22' height='44' fill='%23008a86'/%3E%3Crect x='37' y='16' width='22' height='44' fill='%23e29228'/%3E%3Crect x='16' y='28' width='32' height='8' fill='%23243440'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The saved colours, or the system's, before anything is drawn.
+    try { var t = localStorage.getItem('paralign-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); if (t === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false">
+          <rect x="5" y="4" width="22" height="44" fill="#008a86"/>
+          <rect x="37" y="16" width="22" height="44" fill="#e29228"/>
+          <rect x="16" y="28" width="32" height="8" fill="#243440"/>
+        </svg>
+        Paralign
+      </a>
+      <nav aria-label="Page">
+        <a href="#features">Features</a>
+        <a href="#get">Get it</a>
+        <a data-repo href="https://github.com/jparkerweb/paralign">GitHub</a>
+      </nav>
+      <button class="mode" id="mode" type="button" aria-label="Switch to dark colours">Dark</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Compare and merge files and folders, side by side.</h1>
+        <p class="lead">Paralign lines up two folders or two files, shows what changed, and lets you copy changes across in either direction. When two people edit the same file, it joins their copies.</p>
+        <p class="actions">
+          <a class="button" id="download" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest">Download</a>
+          <a class="button quiet" data-repo href="https://github.com/jparkerweb/paralign">See the code</a>
+        </p>
+        <p class="small" id="picked" aria-live="polite">Free and open source. Built and tested on Windows.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="features">
+      <h2>Six ways to compare</h2>
+      <p>Open two paths and Paralign picks the right screen, or choose one yourself. Each comparison opens in its own tab.</p>
+    </section>
+
+    <section class="wrap split" id="folders">
+      <div>
+        <h3>Folders</h3>
+        <p>See what's newer, missing or different, copy either way, and sync: update one side, update both, or mirror. Deleted files go to the recycle bin.</p>
+      </div>
+      <img src="screenshots/folders.png" width="1200" height="560" loading="lazy" alt="Two folders compared, with newer, missing and different files marked in each list.">
+    </section>
+
+    <section class="wrap split flip" id="text">
+      <img src="screenshots/text.png" width="1200" height="720" loading="lazy" alt="Two text files lined up line by line, with a changed word highlighted inside a line.">
+      <div>
+        <h3>Text</h3>
+        <p>Line up two files, copy blocks, selected lines or parts of a line across, edit in place, undo, and save a report. Nothing is written until you save, and an unchanged file comes back exactly as it was.</p>
+      </div>
+    </section>
+
+    <section class="wrap split" id="merge">
+      <div>
+        <h3>Three-way merge</h3>
+        <p>Join two edited copies using the version they came from, and settle conflicts one at a time.</p>
+      </div>
+      <img src="screenshots/merge.png" width="1200" height="680" loading="lazy" alt="A merge of two edited copies with the original, showing one conflict waiting to be settled.">
+    </section>
+
+    <section class="wrap split flip" id="tables">
+      <div class="note">
+        <h3>Tables</h3>
+        <p>Match CSV and TSV rows by key columns, whatever order they're in.</p>
+      </div>
+      <div class="note">
+        <h3>Bytes</h3>
+        <p>Compare any two files byte by byte, with inserted bytes lined up.</p>
+      </div>
+    </section>
+
+    <section class="wrap split" id="pictures">
+      <div>
+        <h3>Pictures</h3>
+        <p>Highlight changed pixels, blend the two, or slide between them.</p>
+        <p>Paralign also has light and dark colours, kept and recent sessions, drag and drop, and optional entries in File Explorer's right-click menu.</p>
+      </div>
+      <img src="screenshots/pictures-dark.png" width="1200" height="600" loading="lazy" alt="Two pictures compared in dark colours, with the changed pixels highlighted.">
+    </section>
+
+    <section class="get" id="get">
+      <div class="wrap">
+        <h2>Get Paralign</h2>
+        <div class="ways">
+          <div>
+            <h3>Download</h3>
+            <ul>
+              <li><b>Windows installer</b>, the file ending in <code>-windows-x64-setup.exe</code>. It installs for you alone and needs no administrator password.</li>
+              <li><b>Windows zip</b>, ending in <code>-windows-x64.zip</code>. Unpack it anywhere and run <code>paralign.exe</code>.</li>
+              <li><b>Mac</b>, ending in <code>-macos-arm64.tar.gz</code> (Apple silicon) or <code>-macos-x64.tar.gz</code> (Intel).</li>
+              <li><b>Linux</b>, ending in <code>-linux-x64.tar.gz</code>.</li>
+            </ul>
+            <p class="small">Mac and Linux builds are untested.</p>
+            <p><a class="button" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest">All downloads</a></p>
+          </div>
+          <div>
+            <h3>Or build it</h3>
+            <p>You need <a href="https://rustup.rs">Rust</a> 1.95 or newer. On Windows, Rust also needs the Visual Studio C++ build tools, which its installer offers to add. Then, in a terminal:</p>
+            <pre><code>git clone https://github.com/jparkerweb/paralign
+cd paralign
+cargo build --release</code></pre>
+            <p>The finished app is <code>target/release/paralign</code>, a single file you can put anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p><a data-repo href="https://github.com/jparkerweb/paralign">Paralign on GitHub</a></p>
+    <p>Paralign is open source under the <a data-repo="/blob/HEAD/LICENSE" href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+  </footer>
+
+  <script src="page.js"></script>
+</body>
+</html>

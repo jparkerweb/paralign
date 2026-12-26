@@ -1,0 +1,13 @@
+/* Paralign's own colours, copied from Pal::get(false) and Pal::get(true) in src/theme.rs. */
+:root {
+  color-scheme: light;
+  --bg: #f0f1ee; --panel: #f9f9f7; --bar: #243440; --bar-text: #eef2f3; --paper: #ffffff;
+  --line: #d6d9d4; --text: #242a2f; --dim: #70797f; --accent: #147a6b; --accent-soft: #d9eee8;
+  --left: #007676; --left-bg: #d6f0ee; --right: #a86008; --right-bg: #fdeccf; --diff: #84349c; --diff-bg: #f6e9fa;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1b1e24; --panel: #23272f; --bar: #14171d; --bar-text: #dee2e8; --paper: #181b20;
+  --line: #383e49; --text: #dde1e7; --dim: #8f98a5; --accent: #5ec4aa; --accent-soft: #26423e;
+  --left: #5cc8be; --left-bg: #193a39; --right: #f0b258; --right-bg: #423219; --diff: #d696e8; --diff-bg: #382840;
+}
