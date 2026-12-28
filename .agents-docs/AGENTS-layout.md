@@ -17,6 +17,7 @@
 | `installer/paralign.iss` | The Windows installer script (Inno Setup) |
 | `scripts/` | `set-version.sh`, `release-notes.sh`, and the installer build and test scripts |
 | `.github/workflows/release.yml` | Test, build, pack and publish on a version tag |
+| `docs/` | The website, hand-written with no build step. GitHub Pages serves it from `main`, so a push there changes the live site. `themes.css` is copied by hand from `src/theme.rs`. The page works stacked without scripts; `page.js` adds the tabs and the download button. README.md shows pictures from `docs/screenshots/` too |
 | `src/theme.rs` | Colours, fonts, hand-drawn icons, toolbar buttons |
 | `src/views/` | One file per screen, all behind the `View` trait in `mod.rs` |
 | `src/views/screen_tests.rs` | Works the real screens with clicks and keys, without a window |

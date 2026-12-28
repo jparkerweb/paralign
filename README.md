@@ -24,6 +24,8 @@ Explorer's right-click menu.
 
 ![Comparing two folders](docs/screenshots/folders.png)
 ![Merging with a conflict](docs/screenshots/merge.png)
+![Comparing two tables](docs/screenshots/tables.png)
+![Comparing two files byte by byte](docs/screenshots/bytes.png)
 ![Comparing two pictures in dark colours](docs/screenshots/pictures-dark.png)
 
 </details>
