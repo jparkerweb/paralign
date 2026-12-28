@@ -114,4 +114,4 @@ When you make a mistake, get corrected, or discover something about this codebas
 
 ## Failure log
 
-- 
+- Don't start a build from `target/` without `--screenshot` while the right-click menu is on: `App::new` calls `Explorer::refresh`, which repoints the owner's real menu entries from the installed app to that build. Check a normal start in a copy with that call removed, and with `APPDATA` set to a throwaway folder.

@@ -32,13 +32,15 @@ struct Args {
     kind: Option<Kind>,
     rows: Option<(usize, usize)>,
     chars: Option<(usize, usize)>,
+    /// How the Bytes screen lines up its files, for pictures of the screen.
+    lineup: Option<String>,
     /// Shows this version as out, for pictures of the screen.
     newer: Option<String>,
     paths: Vec<PathBuf>,
 }
 
 fn args() -> Args {
-    let mut a = Args { shot: None, size: None, dark: false, kind: None, rows: None, chars: None, newer: None, paths: Vec::new() };
+    let mut a = Args { shot: None, size: None, dark: false, kind: None, rows: None, chars: None, lineup: None, newer: None, paths: Vec::new() };
     let mut it = std::env::args_os().skip(1);
     while let Some(x) = it.next() {
         match x.to_str() {
@@ -62,6 +64,7 @@ fn args() -> Args {
                 });
                 if o == "--rows" { a.rows = span } else { a.chars = span }
             }
+            Some("--lineup") => a.lineup = it.next().map(|s| s.to_string_lossy().into_owned()),
             Some("--view") => {
                 a.kind = it.next().and_then(|k| match k.to_str()? {
                     "folder" => Some(Kind::Folder),
@@ -196,6 +199,9 @@ impl App {
             app.open(kind, a.paths);
             if let (Some((from, to)), Some(t)) = (a.rows, app.tabs.last_mut()) {
                 t.view.select_rows(from, to, a.chars);
+            }
+            if let (true, Some(name), Some(t)) = (app.shot.is_some(), a.lineup, app.tabs.last_mut()) {
+                t.view.start_line_up(&name);
             }
         }
         app

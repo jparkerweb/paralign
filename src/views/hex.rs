@@ -182,6 +182,15 @@ impl View for HexView {
         }
         self.load();
     }
+    fn start_line_up(&mut self, name: &str) {
+        self.how = match name {
+            "by-position" => How::Off,
+            "quick" => How::Fast,
+            "thorough" => How::Complete,
+            _ => return,
+        };
+        self.rebuild();
+    }
 
     fn ui(&mut self, ui: &mut Ui, cx: &mut Cx) {
         let pal: &Pal = cx.pal;
@@ -375,5 +384,21 @@ mod tests {
         let c = line_up(&a, &b, 256);
         assert!(c.iter().filter(|c| c.0 != NONE).map(|c| c.0).eq(0..a.len() as u32));
         assert!(c.iter().filter(|c| c.1 != NONE).map(|c| c.1).eq(0..b.len() as u32));
+    }
+
+    #[test]
+    fn starts_on_a_given_line_up() {
+        let samples = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("samples");
+        let mut v = HexView::new(vec![samples.join("before/data.bin"), samples.join("after/data.bin")]);
+        assert!(v.errors.is_empty() && v.how == How::Off);
+        let by_position = v.differing;
+        v.start_line_up("quick");
+        assert!(v.how == How::Fast && v.differing < by_position);
+        v.start_line_up("sideways");
+        assert!(v.how == How::Fast);
+        v.start_line_up("thorough");
+        assert!(v.how == How::Complete);
+        v.start_line_up("by-position");
+        assert!(v.how == How::Off && v.differing == by_position);
     }
 }

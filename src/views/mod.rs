@@ -41,6 +41,8 @@ pub trait View {
     }
     /// Starts with these rows selected, for pictures of the screen.
     fn select_rows(&mut self, _from: usize, _to: usize, _chars: Option<(usize, usize)>) {}
+    /// Starts with this line-up, for pictures of the screen.
+    fn start_line_up(&mut self, _name: &str) {}
     /// Files dropped on the window.
     fn dropped(&mut self, paths: Vec<PathBuf>);
 

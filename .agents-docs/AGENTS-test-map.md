@@ -1,7 +1,7 @@
 # Test map
 > Part of [AGENTS.md](../AGENTS.md): project guidance for AI coding agents.
 
-`cargo test` runs everything (57 tests, the screen tests included). To run one area, pass its filters after `--`. A
+`cargo test` runs everything (58 tests, the screen tests included). To run one area, pass its filters after `--`. A
 change to a `Shared: yes` area can affect every screen, so run all the tests.
 
 | Area | Paths | Run | Shared |
