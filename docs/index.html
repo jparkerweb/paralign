@@ -11,6 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='4' width='22' height='44' fill='%23008a86'/%3E%3Crect x='37' y='16' width='22' height='44' fill='%23e29228'/%3E%3Crect x='16' y='28' width='32' height='8' fill='%23243440'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="themes.css">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>img[data-src] { display: none; }</style></noscript>
   <script>
     // The saved colours, or the system's, before anything is drawn.
     try { var t = localStorage.getItem('paralign-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); if (t === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -19,10 +20,10 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="bar">
+  <header class="bar" id="top">
     <div class="wrap">
       <a class="brand" href="#top">
-        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
           <rect x="5" y="4" width="22" height="44" fill="#008a86"/>
           <rect x="37" y="16" width="22" height="44" fill="#e29228"/>
           <rect x="16" y="28" width="32" height="8" fill="#243440"/>
@@ -39,65 +40,86 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero">
       <div class="wrap">
-        <h1>Compare and merge files and folders, side by side.</h1>
-        <p class="lead">Paralign lines up two folders or two files, shows what changed, and lets you copy changes across in either direction. When two people edit the same file, it joins their copies.</p>
-        <p class="actions">
+        <div>
+          <h1>Compare and merge files and folders, side by side.</h1>
+          <p class="lead">See what changed, copy changes across in either direction, and join two edited copies of the same file.</p>
+        </div>
+        <!-- page.js sets data-download here: finding, ready, none or failed. -->
+        <div class="download" id="download-block">
           <a class="button" id="download" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest">Download</a>
-          <a class="button quiet" data-repo href="https://github.com/jparkerweb/paralign">See the code</a>
-        </p>
-        <p class="small" id="picked" aria-live="polite">Free and open source. Built and tested on Windows.</p>
+          <p id="picked" aria-live="polite">Free and open source. Built and tested on Windows.</p>
+          <a class="code" data-repo href="https://github.com/jparkerweb/paralign">See the code</a>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="features">
-      <h2>Six ways to compare</h2>
-      <p>Open two paths and Paralign picks the right screen, or choose one yourself. Each comparison opens in its own tab.</p>
-    </section>
+    <!-- Six screens, stacked. page.js turns them into tabs, and loads a data-src picture when its tab first opens. -->
+    <div class="wrap window" id="features">
+      <section class="screen" id="folders">
+        <img src="screenshots/folders.png" width="1200" height="560" alt="Two folders compared, with newer, missing and different files marked in each list.">
+        <div class="caption">
+          <h2>Folders</h2>
+          <p>See what's newer, missing or different, copy either way, and sync: update one side, update both, or mirror. Deleted files go to the recycle bin.</p>
+        </div>
+      </section>
+      <section class="screen" id="text">
+        <img data-src="screenshots/text.png" width="1200" height="720" alt="Two text files lined up line by line, with a changed word highlighted inside a line.">
+        <noscript><img src="screenshots/text.png" width="1200" height="720" loading="lazy" alt="Two text files lined up line by line, with a changed word highlighted inside a line."></noscript>
+        <div class="caption">
+          <h2>Text</h2>
+          <p>Line up two files, copy blocks, selected lines or parts of a line across, edit in place, undo, and save a report. Nothing is written until you save.</p>
+        </div>
+      </section>
+      <section class="screen" id="merge">
+        <img data-src="screenshots/merge.png" width="1200" height="680" alt="A merge of two edited copies with the original, showing one conflict waiting to be settled.">
+        <noscript><img src="screenshots/merge.png" width="1200" height="680" loading="lazy" alt="A merge of two edited copies with the original, showing one conflict waiting to be settled."></noscript>
+        <div class="caption">
+          <h2>Three-way merge</h2>
+          <p>Join two edited copies using the version they came from, and settle conflicts one at a time.</p>
+        </div>
+      </section>
+      <section class="screen" id="tables">
+        <img data-src="screenshots/tables.png" width="1200" height="600" alt="Two copies of a table with rows matched by their id, showing changed values and rows found on one side only.">
+        <noscript><img src="screenshots/tables.png" width="1200" height="600" loading="lazy" alt="Two copies of a table with rows matched by their id, showing changed values and rows found on one side only."></noscript>
+        <div class="caption">
+          <h2>Tables</h2>
+          <p>Match CSV and TSV rows by key columns, whatever order they're in.</p>
+        </div>
+      </section>
+      <section class="screen" id="bytes">
+        <img data-src="screenshots/bytes.png" width="1200" height="600" alt="Two files compared byte by byte, with inserted bytes lined up against a gap.">
+        <noscript><img src="screenshots/bytes.png" width="1200" height="600" loading="lazy" alt="Two files compared byte by byte, with inserted bytes lined up against a gap."></noscript>
+        <div class="caption">
+          <h2>Bytes</h2>
+          <p>Compare any two files byte by byte, with inserted bytes lined up.</p>
+        </div>
+      </section>
+      <section class="screen" id="pictures">
+        <img data-src="screenshots/pictures-dark.png" width="1200" height="600" alt="Two pictures compared in dark colours, with the changed pixels highlighted.">
+        <noscript><img src="screenshots/pictures-dark.png" width="1200" height="600" loading="lazy" alt="Two pictures compared in dark colours, with the changed pixels highlighted."></noscript>
+        <div class="caption">
+          <h2>Pictures</h2>
+          <p>Highlight changed pixels, blend the two, or slide between them.</p>
+        </div>
+      </section>
+    </div>
 
-    <section class="wrap split" id="folders">
+    <section class="wrap promises">
+      <h2 class="unseen">What to expect</h2>
       <div>
-        <h3>Folders</h3>
-        <p>See what's newer, missing or different, copy either way, and sync: update one side, update both, or mirror. Deleted files go to the recycle bin.</p>
+        <h3>Edits wait until you save</h3>
+        <p>Text, table and merge edits aren't written until you save. An unchanged file comes back exactly as it was, byte for byte.</p>
       </div>
-      <img src="screenshots/folders.png" width="1200" height="560" loading="lazy" alt="Two folders compared, with newer, missing and different files marked in each list.">
-    </section>
-
-    <section class="wrap split flip" id="text">
-      <img src="screenshots/text.png" width="1200" height="720" loading="lazy" alt="Two text files lined up line by line, with a changed word highlighted inside a line.">
       <div>
-        <h3>Text</h3>
-        <p>Line up two files, copy blocks, selected lines or parts of a line across, edit in place, undo, and save a report. Nothing is written until you save, and an unchanged file comes back exactly as it was.</p>
+        <h3>Deletes go to the recycle bin</h3>
+        <p>A sync that removes a file puts it where you can get it back.</p>
       </div>
-    </section>
-
-    <section class="wrap split" id="merge">
       <div>
-        <h3>Three-way merge</h3>
-        <p>Join two edited copies using the version they came from, and settle conflicts one at a time.</p>
+        <h3>Opens the way you work</h3>
+        <p>Tabs, kept and recent sessions, drag and drop, and optional entries in File Explorer's right-click menu.</p>
       </div>
-      <img src="screenshots/merge.png" width="1200" height="680" loading="lazy" alt="A merge of two edited copies with the original, showing one conflict waiting to be settled.">
-    </section>
-
-    <section class="wrap split flip" id="tables">
-      <div class="note">
-        <h3>Tables</h3>
-        <p>Match CSV and TSV rows by key columns, whatever order they're in.</p>
-      </div>
-      <div class="note">
-        <h3>Bytes</h3>
-        <p>Compare any two files byte by byte, with inserted bytes lined up.</p>
-      </div>
-    </section>
-
-    <section class="wrap split" id="pictures">
-      <div>
-        <h3>Pictures</h3>
-        <p>Highlight changed pixels, blend the two, or slide between them.</p>
-        <p>Paralign also has light and dark colours, kept and recent sessions, drag and drop, and optional entries in File Explorer's right-click menu.</p>
-      </div>
-      <img src="screenshots/pictures-dark.png" width="1200" height="600" loading="lazy" alt="Two pictures compared in dark colours, with the changed pixels highlighted.">
     </section>
 
     <section class="get" id="get">
@@ -105,20 +127,18 @@
         <h2>Get Paralign</h2>
         <div class="ways">
           <div>
-            <h3>Download</h3>
-            <ul>
-              <li><b>Windows installer</b>, the file ending in <code>-windows-x64-setup.exe</code>. It installs for you alone and needs no administrator password.</li>
-              <li><b>Windows zip</b>, ending in <code>-windows-x64.zip</code>. Unpack it anywhere and run <code>paralign.exe</code>.</li>
-              <li><b>Mac</b>, ending in <code>-macos-arm64.tar.gz</code> (Apple silicon) or <code>-macos-x64.tar.gz</code> (Intel).</li>
-              <li><b>Linux</b>, ending in <code>-linux-x64.tar.gz</code>.</li>
-            </ul>
-            <p class="small">Mac and Linux builds are untested.</p>
-            <p><a class="button" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest">All downloads</a></p>
+            <div class="files">
+              <a class="file" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest"><b>Windows installer</b> <code>-windows-x64-setup.exe</code></a>
+              <a class="file" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest"><b>Windows zip</b> <code>-windows-x64.zip</code></a>
+              <a class="file" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest"><b>Mac</b> <span><code>-macos-arm64.tar.gz</code> for Apple silicon, <code>-macos-x64.tar.gz</code> for Intel</span></a>
+              <a class="file" data-repo="/releases/latest" href="https://github.com/jparkerweb/paralign/releases/latest"><b>Linux</b> <code>-linux-x64.tar.gz</code></a>
+            </div>
+            <p class="small">Built and tested on Windows. Mac and Linux builds are untested.</p>
           </div>
-          <div>
+          <div class="build">
             <h3>Or build it</h3>
             <p>You need <a href="https://rustup.rs">Rust</a> 1.95 or newer. On Windows, Rust also needs the Visual Studio C++ build tools, which its installer offers to add. Then, in a terminal:</p>
-            <pre><code>git clone https://github.com/jparkerweb/paralign
+            <pre tabindex="0" role="group" aria-label="Build commands"><code>git clone https://github.com/jparkerweb/paralign
 cd paralign
 cargo build --release</code></pre>
             <p>The finished app is <code>target/release/paralign</code>, a single file you can put anywhere.</p>
@@ -134,5 +154,9 @@ cargo build --release</code></pre>
   </footer>
 
   <script src="page.js"></script>
+  <script>
+    // If page.js didn't get as far as the tabs, show every picture in the stacked page.
+    if (document.documentElement.dataset.tabs !== 'on') document.querySelectorAll('img[data-src]').forEach(function (img) { img.src = img.dataset.src; });
+  </script>
 </body>
 </html>
