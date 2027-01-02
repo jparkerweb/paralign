@@ -1,9 +1,9 @@
 # Paralign
 
+<img src="https://github.com/jparkerweb/paralign/blob/main/banner.jpg?raw=true" alt="banner" style="max-height:350px;">
+
 A desktop app for comparing files and folders side by side, copying changes across, and merging edited copies.
 Written in Rust with [egui](https://github.com/emilk/egui). Built and tested on Windows.
-
-![Comparing two text files](docs/screenshots/text.png)
 
 ## What it does
 
@@ -42,6 +42,8 @@ Download from the [latest release](https://github.com/jparkerweb/paralign/releas
 - **Mac** (`-macos-arm64.tar.gz` for Apple silicon, `-macos-x64.tar.gz` for Intel) and **Linux** (`-linux-x64.tar.gz`):
   unpack and run `paralign`. These builds are untested. Linux needs the usual desktop libraries (X11 or Wayland, OpenGL
   and GTK 3).
+
+![Comparing two text files](docs/screenshots/text.png)
 
 ## Updates
 
